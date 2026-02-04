@@ -1,0 +1,379 @@
+:root {
+    /* Color Palette - Royal Tet */
+    --clr-deep-red: #7d0000;
+    --clr-royal-red: #b30000;
+    --clr-gold: #ffcc00;
+    --clr-gold-glow: #ffeeaa;
+    --clr-paper: #fdfaf0;
+    --clr-paper-dark: #f0e6d2;
+    --clr-wood: #2c1810;
+    --clr-ink: #1a1a1a;
+
+    /* Effects */
+    --shadow-premium: 0 15px 45px rgba(0, 0, 0, 0.4);
+    --shadow-inset: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+    --transition-glass: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Base Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--clr-wood);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('https://www.transparenttextures.com/patterns/dark-wood.png');
+    font-family: 'Quicksand', sans-serif;
+    color: var(--clr-ink);
+    overflow-x: hidden;
+    line-height: 1.8;
+}
+
+/* --- OVERLAYS --- */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- MASTER CONTAINER --- */
+.scrapbook-canvas {
+    max-width: 1300px;
+    width: 95%;
+    margin: 40px auto;
+    padding: 60px 40px;
+    background-color: var(--clr-paper);
+    background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+    position: relative;
+    box-shadow: 0 100px 150px rgba(0, 0, 0, 0.7);
+    border: 20px solid #1a0f0a;
+    border-image: linear-gradient(to right, #2c1810, #3e2723, #2c1810) 1;
+    z-index: 10;
+}
+
+/* --- TORN PAPER EDGES --- */
+.scrapbook-canvas::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 15px;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.05) 10px, rgba(0, 0, 0, 0.05) 20px);
+    z-index: 100;
+}
+
+/* --- COUNTDOWN HERO --- */
+.hero-countdown {
+    text-align: center;
+    margin-bottom: 120px;
+    padding: 60px;
+    background: var(--clr-deep-red);
+    color: var(--clr-gold);
+    border: 10px double var(--clr-gold);
+    position: relative;
+    transform: rotate(-1deg);
+    box-shadow: var(--shadow-premium);
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.timer-box {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 100px;
+    border: 1px solid var(--clr-gold);
+}
+
+.timer-box span {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+}
+
+.timer-box label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- THE SCRAPBOOK GRID --- */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 40px;
+}
+
+/* Custom Grid Spans for Scrapbook */
+.col-12 {
+    grid-column: span 12;
+}
+
+.col-lg-8 {
+    grid-column: span 8;
+}
+
+.col-lg-4 {
+    grid-column: span 4;
+}
+
+@media (max-width: 992px) {
+
+    .col-lg-8,
+    .col-lg-4 {
+        grid-column: span 12;
+    }
+}
+
+.paper-block {
+    background: white;
+    padding: 30px;
+    box-shadow: 5px 15px 35px rgba(0, 0, 0, 0.15);
+    position: relative;
+    transition: var(--transition-glass);
+}
+
+.paper-block:hover {
+    transform: scale(1.02) rotate(0deg) !important;
+    z-index: 200;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Paper Textures */
+.texture-yellow {
+    background-color: #fff9c4;
+}
+
+.texture-pink {
+    background-color: #fce4ec;
+    right:150px;
+    width:300%;
+}
+
+.texture-lined {
+    background-color: #fff;
+    background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+    right:150px;
+    top:100px;
+    width:300%;
+    background-size: 100% 2.2rem;
+    line-height: 2.2rem;
+}
+
+/* --- DECORATIONS --- */
+.washi-tape {
+    position: absolute;
+    width: 140px;
+    height: 40px;
+    background: rgba(211, 47, 47, 0.4);
+    mix-blend-mode: multiply;
+    z-index: 50;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.push-pin {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle at 30% 30%, #ff1744, #880e4f);
+    border-radius: 50%;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 2px 5px 10px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+/* --- INTERACTIVE LÌ XÌ --- */
+.lixi-container {
+    padding: 60px;
+    background: #5d4037;
+    background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+    border-radius: 20px;
+    margin-top: 80px;
+    text-align: center;
+}
+
+.lixi-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.envelope {
+    width: 150px;
+    height: 220px;
+    background: var(--clr-royal-red);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border-radius: 5px 5px 20px 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.envelope::after {
+    content: '🧧';
+    font-size: 4rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.envelope:hover {
+    transform: translateY(-20px) rotate(5deg);
+    filter: brightness(1.2);
+}
+
+.envelope.opened {
+    transform: scale(1.1) rotate(0deg);
+    background: #ffeb3b;
+}
+
+.envelope.opened::after {
+    content: '';
+}
+
+.wish-text {
+    display: none;
+    padding: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--clr-deep-red);
+    font-weight: bold;
+}
+
+.envelope.opened .wish-text {
+    display: block;
+}
+
+/* --- TYPOGRAPHY --- */
+h1.calligraphy {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(4rem, 10vw, 8rem);
+    color: var(--clr-gold);
+    text-shadow: 5px 5px 0px rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--clr-deep-red);
+    margin-bottom: 30px;
+    border-bottom: 2px dashed var(--clr-royal-red);
+}
+
+.editorial-p {
+    font-size: 1.3rem;
+    line-height: 2;
+    text-align: justify;
+}
+
+.handwritten {
+    font-family: 'Patrick Hand', cursive;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- POLAROIDS --- */
+.polaroid {
+    background: white;
+    padding: 20px 20px 60px 20px;
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.3);
+    display: inline-block;
+    max-width: 100%;
+}
+
+.polaroid img {
+    width: 100%;
+    filter: sepia(20%) contrast(1.1);
+}
+
+.polaroid .caption {
+    margin-top: 20px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* --- VIDEO GALLERY --- */
+.video-frame {
+    background: #000;
+    padding: 10px;
+    border: 5px solid var(--clr-gold);
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transition: var(--transition-glass);
+}
+
+.video-frame:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.video-frame::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    width: 60px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(-5deg);
+    z-index: 10;
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 1024px) {
+    .scrapbook-canvas {
+        padding: 40px;
+        margin: 20px;
+    }
+
+    .content-grid {
+        display: block;
+    }
+
+    .paper-block {
+        margin-bottom: 40px;
+    }
+
+    h1.calligraphy {
+        font-size: 5rem;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--clr-wood);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--clr-deep-red);
+    border: 3px solid var(--clr-wood);
+    border-radius: 10px;
+}
